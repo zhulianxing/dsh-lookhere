@@ -1,0 +1,16 @@
+{
+  "name": "dsh-lookhere",
+  "version": "0.1.0",
+  "description": "DSH 插件：lookhere.help AI 知识库客服 — 机器人管理与问答",
+  "type": "module",
+  "main": "mcp-server.js",
+  "files": [
+    "cordis.yml",
+    "mcp-server.js",
+    "README.md"
+  ],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "lookhere"],
+  "author": "zhulianxing",
+  "license": "MIT",
+  "dsh.bundle.patch": "./cordis.yml"
+}

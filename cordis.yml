@@ -1,0 +1,20 @@
+# dsh-lookhere — DSH bundle patch（顶层为 patch 行数组）
+# args 路径解析同 dsh-kankan-mail：基于 Loader 行上下文的 baseUrl（profile 目录）做 URL 相对解析。
+- insert:
+    - id: lookhere
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: lookhere
+        transport: stdio
+        command: node
+        args: !!js >-
+          [process.getBuiltinModule('node:url').fileURLToPath(new URL(
+            'node_modules/dsh-lookhere/mcp-server.js',
+            (typeof baseUrl !== 'undefined' && baseUrl)
+              ? baseUrl
+              : 'file://' + process.getBuiltinModule('node:path').resolve('') + '/'
+          ))]
+        env:
+          LOOKHERE_TOKEN: !!js process.env.LOOKHERE_TOKEN || ''
+          LOOKHERE_BASE_URL: !!js process.env.LOOKHERE_BASE_URL || 'https://lookhere.help'
+        failOnStartupError: false
