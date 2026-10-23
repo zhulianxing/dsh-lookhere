@@ -9,7 +9,7 @@
     "mcp-server.js",
     "README.md"
   ],
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "lookhere"],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "lookhere", "model-context-protocol", "mcp-server", "knowledge-base", "customer-support", "chatbot"],
   "author": "zhulianxing",
   "license": "MIT",
   "dsh.bundle.patch": "./cordis.yml"
